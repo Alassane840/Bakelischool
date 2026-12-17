@@ -1,0 +1,8 @@
+{
+  "name": "Bakeli Learning",
+  "description": "Plateforme de formation en ligne et de certification aux métiers du numérique au Sénégal et en Afrique de l'Ouest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

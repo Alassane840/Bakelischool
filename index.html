@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bakeli Learning — Plateforme de formation en ligne et de certification</title>
+    <meta
+      name="description"
+      content="Formez-vous aux métiers du numérique au Sénégal et en Afrique de l'Ouest avec Bakeli Learning. Cours pratiques, quiz, mode faible débit et certificats vérifiables."
+    />
+    <meta property="og:title" content="Bakeli Learning — Plateforme de formation en ligne et de certification" />
+    <meta
+      property="og:description"
+      content="Développez des compétences numériques concrètes à votre rythme avec des experts et obtenez des certificats reconnus par les entreprises."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/styles.css" />
+  </head>
+  <body>
+    <!-- En-tête complet FIXE (Bandeau + Navigation + Barre de recherche) -->
+    <div class="top-chrome-sticky" id="top-chrome-sticky">
+      <!-- Bandeau d'annonce -->
+      <div class="announcement-bar" id="announcement-bar">
+        <div class="container announcement-inner">
+          <p class="announcement-text">
+            <span class="announcement-highlight">NOUVEAU</span>
+            Rejoignez +10 000 apprenants : Inscription gratuite en 2 minutes
+          </p>
+          <button type="button" class="announcement-cta" data-action="open-auth" data-mode="register">
+            Créer un compte gratuit
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de navigation et de recherche FIXE -->
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <!-- Zone 1 : Logo officiel Bakeli Learning -->
+          <div class="brand-group">
+            <a href="#accueil" class="brand-link" aria-label="Bakeli Learning — Accueil">
+              <svg class="brand-logo-svg" width="96" height="36" viewBox="0 0 112 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Goutte rouge à gauche -->
+                <path d="M12.5 28.5C9.2 26.2 4.6 26.4 3.2 23.2C1.9 20.3 5.1 17.5 8.1 19.3C10.9 21 11.4 25.1 12.5 28.5Z" fill="#EE2E24" />
+                <!-- Goutte orange au centre -->
+                <path d="M15.8 25.8C13.6 21.8 8.3 15.8 9.9 11.6C11.4 7.7 16.9 8.7 17.7 13.1C18.5 17.1 16.7 21.8 15.8 25.8Z" fill="#FF8C00" />
+                <!-- Grande goutte vert-sarcelle à droite -->
+                <path d="M18.6 28.4C19.6 20.5 22.8 7.5 29.8 4.4C35.8 1.8 41.2 6.8 39.2 12.9C37.1 19.2 26.5 24.4 18.6 28.4Z" fill="#008B7D" />
+                <!-- Mot-symbole bakeli -->
+                <text x="27" y="34" fill="#008B7D" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="18.5" font-weight="600" letter-spacing="-0.4">bakeli</text>
+              </svg>
+            </a>
+            <span class="brand-learning-tag">LEARNING</span>
+          </div>
+
+          <!-- Zone 2 : Navigation principale -->
+          <nav class="main-nav" aria-label="Navigation principale">
+            <a href="#accueil" class="nav-link is-active" data-nav="accueil">Accueil</a>
+            <a href="#catalogue" class="nav-link" data-nav="catalogue">Nos modules</a>
+            <a href="#catalogue" class="nav-link nav-link-popular" id="nav-popular-link" data-nav="popular">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF8C00" aria-hidden="true">
+                <path d="M12 2C12 2 7 7.5 7 13a5 5 0 0 0 10 0c0-2.1-.8-4-2-5.5 0 2-1.2 3-2.2 3-.8 0-1.3-.7-1.1-1.7.3-1.6 1.5-3.8.3-6.8z" />
+              </svg>
+              <span>Les plus suivis</span>
+            </a>
+            <a href="#espace-membre" class="nav-link" data-nav="espace">Mon espace</a>
+          </nav>
+
+          <!-- Barre de recherche fixe et interactive -->
+          <div class="header-search-wrap" role="search">
+            <form class="search-form" id="global-search-form" autocomplete="off">
+              <label for="global-search-input" class="sr-only">Rechercher un module ou un cours</label>
+              <input
+                type="search"
+                id="global-search-input"
+                class="search-input"
+                placeholder="Rechercher un module ou un cours..."
+                aria-label="Rechercher un module ou un cours"
+              />
+              <button
+                type="button"
+                id="search-clear-btn"
+                class="search-clear-btn"
+                aria-label="Effacer la recherche"
+                hidden
+              >
+                &times;
+              </button>
+              <button type="submit" class="search-submit-btn" aria-label="Lancer la recherche">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+            </form>
+            <!-- Résultats instantanés sous la barre fixe -->
+            <div class="search-dropdown" id="search-dropdown" hidden aria-live="polite"></div>
+          </div>
+
+          <!-- Zone 3 : Compte / Action -->
+          <div class="header-actions" id="header-actions">
+            <button type="button" class="btn-header-primary" data-action="open-auth" data-mode="login" id="header-auth-btn">
+              Connexion
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu mobile tiroir -->
+        <div class="mobile-drawer" id="mobile-drawer" hidden>
+          <nav class="mobile-nav" aria-label="Navigation mobile">
+            <a href="#accueil" class="mobile-nav-link">Accueil</a>
+            <a href="#catalogue" class="mobile-nav-link">Nos modules</a>
+            <a href="#espace-membre" class="mobile-nav-link">Mon espace apprentissage</a>
+            <a href="#certificats" class="mobile-nav-link">Vérifier un certificat</a>
+            <a href="#faq" class="mobile-nav-link">FAQ &amp; Contact</a>
+          </nav>
+        </div>
+      </header>
+    </div>
+
+    <main id="main-content">
+      <!-- SECTION 1 : HERO -->
+      <section class="hero-section" id="accueil">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Plateforme Officielle Bakeli Learning</p>
+            <h1 class="hero-title">
+              Formez-vous aux métiers de la tech <span class="text-accent-green">qui recrutent</span>
+            </h1>
+            <p class="hero-subtitle">
+              À votre rythme, avec des programmes pratiques créés par des experts au Sénégal et des certifications reconnues par les entreprises. Développez les compétences concrètes qui font la différence.
+            </p>
+
+            <div class="hero-cta-panel">
+              <div class="hero-cta-header">
+                <span class="hero-sn-badge" aria-hidden="true">SN</span>
+                <span class="hero-cta-eyebrow">Inscription express (en 2 minutes) :</span>
+              </div>
+              <div class="hero-cta-actions">
+                <button type="button" class="btn btn-orange btn-lg btn-full" data-action="open-auth" data-mode="register" id="hero-primary-cta">
+                  Inscrivez-vous dès maintenant !
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+              <p class="hero-login-hint">
+                Déjà inscrit ?
+                <button type="button" class="inline-link-btn" data-action="open-auth" data-mode="login">
+                  Accéder à votre espace de cours &rarr;
+                </button>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-portrait-frame">
+              <img
+                src="/src/assets/images/hero_bakeli_student_1797507048774.jpg"
+                alt="Apprenant diplômé de Bakeli Learning"
+                class="hero-portrait-img"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hero-testimonial-card">
+                <div class="hero-testimonial-meta">
+                  <span class="hero-alumni-badge">FORMÉ CHEZ BAKELI · RECRUTÉ CHEZ BOA SN</span>
+                  <span class="rating-stars" aria-label="Note 5 sur 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <blockquote class="hero-testimonial-quote">
+                  &laquo; Grâce à la pratique sur des cas réels chez Bakeli, j'ai décroché mon premier poste en moins de trois mois. &raquo;
+                </blockquote>
+                <p class="hero-testimonial-author">Cheikh Tidiane Ndiaye · Développeur Full-Stack</p>
+              </div>
+            </div>
+
+            <div class="hero-trust-row">
+              <div class="trust-item">
+                <span class="trust-icon trust-icon-orange" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Accès Instantané</strong>
+                  <span>Sans carte bancaire</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon trust-icon-green" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7" />
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Certifié Bakeli</strong>
+                  <span>Reconnu entreprises</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANDEAU STATISTIQUES -->
+      <section class="stats-band" aria-label="Indicateurs de la plateforme">
+        <div class="container stats-grid">
+          <div class="stat-item">
+            <span class="stat-value text-green-dark tabular-nums">+17 702</span>
+            <span class="stat-label">Abonnés</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value text-orange tabular-nums">+848</span>
+            <span class="stat-label">Certificats délivrés</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value text-green-dark tabular-nums">+27</span>
+            <span class="stat-label">Modules pratiques</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value text-orange tabular-nums">4.8/5</span>
+            <span class="stat-label">Satisfaction apprenants</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 : CATALOGUE DES FORMATIONS -->
+      <section class="catalogue-section" id="catalogue">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker">Formations Pratiques &amp; Certifiantes</p>
+              <h2 class="section-title">Découvrez nos cours les plus populaires</h2>
+              <p class="section-desc">
+                Des cours d'initiation et de perfectionnement créés pour vous donner les clés du marché de l'emploi en Afrique.
+              </p>
+            </div>
+            <div class="section-quick-toggles">
+              <button type="button" class="btn-segment btn-segment-orange is-active" data-quick-sort="popular" id="quick-popular-btn">
+                Les plus suivis
+              </button>
+              <button type="button" class="btn-segment btn-segment-green" data-quick-sort="all" id="quick-all-btn">
+                Tout le catalogue &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Barre de filtres avancés -->
+          <div class="catalogue-controls">
+            <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Filtrer par domaine">
+              <button type="button" class="cat-tab is-active" data-category="all" role="tab" aria-selected="true">Toutes</button>
+              <button type="button" class="cat-tab" data-category="Programmation & Web" role="tab" aria-selected="false">Programmation &amp; Web</button>
+              <button type="button" class="cat-tab" data-category="Développement mobile" role="tab" aria-selected="false">Mobile</button>
+              <button type="button" class="cat-tab" data-category="Intelligence artificielle" role="tab" aria-selected="false">Intelligence artificielle</button>
+              <button type="button" class="cat-tab" data-category="Design & UX/UI" role="tab" aria-selected="false">Design &amp; UX/UI</button>
+              <button type="button" class="cat-tab" data-category="Marketing digital" role="tab" aria-selected="false">Marketing digital</button>
+              <button type="button" class="cat-tab" data-category="Gestion de projet" role="tab" aria-selected="false">Gestion de projet</button>
+              <button type="button" class="cat-tab" data-category="Bureautique" role="tab" aria-selected="false">Bureautique</button>
+              <button type="button" class="cat-tab" data-category="Cybersécurité" role="tab" aria-selected="false">Cybersécurité</button>
+            </div>
+
+            <div class="filter-selects">
+              <label class="select-field">
+                <span class="sr-only">Niveau</span>
+                <select id="filter-level" aria-label="Filtrer par niveau">
+                  <option value="all">Tous niveaux</option>
+                  <option value="Débutant">Débutant</option>
+                  <option value="Intermédiaire">Intermédiaire</option>
+                  <option value="Avancé">Avancé</option>
+                </select>
+              </label>
+
+              <label class="select-field">
+                <span class="sr-only">Tarif</span>
+                <select id="filter-price" aria-label="Filtrer par tarif">
+                  <option value="all">Gratuit &amp; Payant</option>
+                  <option value="free">100% Gratuit</option>
+                  <option value="paid">Formations payantes</option>
+                </select>
+              </label>
+
+              <label class="select-field">
+                <span class="sr-only">Trier par</span>
+                <select id="filter-sort" aria-label="Trier les formations">
+                  <option value="popular">Trier : Popularité</option>
+                  <option value="newest">Trier : Nouveauté</option>
+                  <option value="relevance">Trier : Pertinence</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bandeau d'état de recherche active -->
+          <div class="search-status-bar" id="search-status-bar" hidden>
+            <p id="search-status-text"></p>
+            <button type="button" class="btn-reset-filters" id="reset-all-filters-btn">
+              Réinitialiser les filtres
+            </button>
+          </div>
+
+          <!-- Grille des formations -->
+          <div class="courses-grid" id="courses-grid"></div>
+
+          <!-- État vide -->
+          <div class="empty-state" id="courses-empty-state" hidden>
+            <h3>Aucune formation ne correspond à votre recherche</h3>
+            <p>Essayez un autre mot-clé (ex. « HTML », « Marketing », « IA », « Gestion ») ou réinitialisez les filtres.</p>
+            <button type="button" class="btn btn-primary" id="empty-reset-btn">Afficher toutes les formations</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 : ESPACE UTILISATEUR (APPRENANT / FORMATEUR / ADMIN) -->
+      <section class="workspace-section" id="espace-membre">
+        <div class="container">
+          <div class="workspace-header">
+            <div>
+              <p class="section-kicker">Suivi pédagogique &amp; rôles</p>
+              <h2 class="section-title">Votre espace d'apprentissage</h2>
+              <p class="section-desc">
+                Retrouvez vos formations suivies, reprenez la dernière leçon consultée, passez les évaluations et gérez vos certificats.
+              </p>
+            </div>
+            <div class="role-switcher" role="group" aria-label="Changer d'espace rôle">
+              <button type="button" class="role-btn is-active" data-role="apprenant">Apprenant</button>
+              <button type="button" class="role-btn" data-role="formateur">Formateur</button>
+              <button type="button" class="role-btn" data-role="admin">Administration</button>
+            </div>
+          </div>
+
+          <div class="workspace-panel" id="workspace-panel"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 : PERFORMANCE & FAIBLE DÉBIT -->
+      <section class="low-bandwidth-section" id="accessibilite">
+        <div class="container low-bw-grid">
+          <div class="low-bw-copy">
+            <h2 class="section-title">Apprenez partout, même sans consommer tout votre forfait internet</h2>
+            <p class="section-desc">
+              Sur Bakeli Learning, nous savons que la connexion n'est pas toujours stable. Notre plateforme est allégée, fluide et installable comme une application native (PWA) sur votre smartphone Android ou iPhone.
+            </p>
+
+            <div class="low-bw-features">
+              <div class="feature-box">
+                <div class="feature-box-head">
+                  <strong class="text-green-dark">Mode faible débit</strong>
+                  <label class="switch-control">
+                    <input type="checkbox" id="low-bandwidth-toggle" />
+                    <span class="switch-label" id="low-bandwidth-status">Désactivé</span>
+                  </label>
+                </div>
+                <p>Vidéos compressées et résumés textuels téléchargeables sans coupure.</p>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-box-head">
+                  <strong class="text-orange">Notifications &amp; rappels</strong>
+                </div>
+                <p>Rappels de cours et alertes de progression envoyés par notification.</p>
+              </div>
+            </div>
+
+            <div class="low-bw-actions">
+              <button type="button" class="btn btn-dark-green" data-action="open-auth" data-mode="register">
+                Créer mon compte sans frais
+              </button>
+            </div>
+          </div>
+
+          <div class="low-bw-card-wrap">
+            <div class="low-bw-card">
+              <div class="pwa-summary-header">
+                <span class="pwa-check-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Application Légère &amp; Instantanée</h3>
+                  <p class="text-green-dark">Moins de 3 Mo de données par session</p>
+                </div>
+              </div>
+              <dl class="pwa-metrics-list">
+                <div class="pwa-metric-row">
+                  <dt>Temps de chargement moyen</dt>
+                  <dd class="tabular-nums text-green-dark">0.8 seconde</dd>
+                </div>
+                <div class="pwa-metric-row">
+                  <dt>Compatibilité mobile</dt>
+                  <dd>100% Android &amp; iOS</dd>
+                </div>
+                <div class="pwa-metric-row">
+                  <dt>Paiements locaux</dt>
+                  <dd>Wave · Orange Money · Carte</dd>
+                </div>
+                <div class="pwa-metric-row">
+                  <dt>Support apprenants</dt>
+                  <dd class="text-orange">Mentors en ligne &amp; Campus Dakar</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 : VÉRIFICATION DE CERTIFICATS & TÉMOIGNAGES -->
+      <section class="proof-section" id="certificats">
+        <div class="container">
+          <div class="cert-verify-banner">
+            <div class="cert-verify-copy">
+              <p class="section-kicker">Authenticité garantie</p>
+              <h2 class="section-title">Vérifier un certificat Bakeli Learning</h2>
+              <p class="section-desc">
+                Employeurs et partenaires peuvent contrôler instantanément la validité d'un certificat grâce à son identifiant unique (ex. <code>BKL-2026-8492</code> ou <code>BKL-2026-1024</code>).
+              </p>
+            </div>
+            <form class="cert-verify-form" id="cert-verify-form">
+              <label for="cert-id-input" class="sr-only">Identifiant du certificat</label>
+              <input
+                type="text"
+                id="cert-id-input"
+                class="cert-input"
+                placeholder="Ex : BKL-2026-8492"
+                required
+              />
+              <button type="submit" class="btn btn-dark-green">Vérifier</button>
+            </form>
+            <div class="cert-verify-result" id="cert-verify-result" hidden aria-live="polite"></div>
+          </div>
+
+          <div class="testimonials-block">
+            <div class="testimonials-heading">
+              <p class="section-kicker">Ils ont réussi avec Bakeli</p>
+              <h2 class="section-title">Ce que disent nos apprenants</h2>
+            </div>
+            <div class="testimonials-grid">
+              <article class="testimonial-card">
+                <p class="testimonial-text">
+                  &laquo; Avant Bakeli Learning, j'avais du mal à structurer mes projets web. En 4 semaines de pratique HTML/CSS, j'ai livré mon premier site vitrine pour un commerce à Dakar. &raquo;
+                </p>
+                <div class="testimonial-meta">
+                  <strong>Awa Diagne</strong>
+                  <span>Intégratrice Web · Dakar</span>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <p class="testimonial-text">
+                  &laquo; Le mode faible débit m'a permis de suivre les modules depuis Thiès sur ma connexion mobile et d'obtenir mon certificat en marketing digital. &raquo;
+                </p>
+                <div class="testimonial-meta">
+                  <strong>Ibrahima Fall</strong>
+                  <span>Chargé de communication · Thiès</span>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <p class="testimonial-text">
+                  &laquo; Les quiz corrigés et le retour des formateurs m'ont préparé efficacement. Le certificat vérifiable a rassuré mon recruteur dès l'entretien. &raquo;
+                </p>
+                <div class="testimonial-meta">
+                  <strong>Marième Sow</strong>
+                  <span>Cheffe de projet junior · Saint-Louis</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 : FAQ & CONTACT -->
+      <section class="faq-contact-section" id="faq">
+        <div class="container faq-contact-grid">
+          <div class="faq-col">
+            <p class="section-kicker">Questions fréquentes</p>
+            <h2 class="section-title">Besoin d'informations ?</h2>
+            <div class="faq-list" id="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>Les formations sont-elles accessibles gratuitement ?</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Oui, la majorité de nos parcours d'initiation sont 100% gratuits. Certaines spécialisations avancées proposent un accès payant via Wave, Orange Money ou carte bancaire.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Comment obtenir un certificat vérifiable ?</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>Vous devez compléter les leçons requises de la formation et obtenir au moins 70% à l'évaluation finale. Le certificat est généré avec un identifiant unique et un QR code.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Puis-je suivre les cours sur téléphone avec une connexion limitée ?</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>Oui. Activez le Mode faible débit pour privilégier les résumés textuels légers, les supports PDF téléchargeables et un lecteur allégé.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Comment devenir formateur sur Bakeli Learning ?</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>Contactez l'équipe pédagogique via le formulaire ci-contre ou testez l'espace Formateur dans la section « Mon espace » pour découvrir l'outil de création de modules.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <div class="contact-card">
+              <h3>Contacter l'assistance Bakeli</h3>
+              <p class="contact-sub">Une question sur une inscription ou un partenariat entreprise ? Notre équipe support répond sous 24h.</p>
+              <form id="contact-form" class="contact-form">
+                <div class="form-row">
+                  <label for="contact-name">Nom complet</label>
+                  <input type="text" id="contact-name" required placeholder="Votre nom et prénom" />
+                </div>
+                <div class="form-row">
+                  <label for="contact-email">Adresse email</label>
+                  <input type="email" id="contact-email" required placeholder="exemple@domaine.sn" />
+                </div>
+                <div class="form-row">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" rows="3" required placeholder="Précisez votre demande..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark-green btn-full">Envoyer le message</button>
+                <p class="form-feedback" id="contact-feedback" hidden role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-group">
+            <svg class="brand-logo-svg" width="96" height="36" viewBox="0 0 112 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.5 28.5C9.2 26.2 4.6 26.4 3.2 23.2C1.9 20.3 5.1 17.5 8.1 19.3C10.9 21 11.4 25.1 12.5 28.5Z" fill="#EE2E24" />
+              <path d="M15.8 25.8C13.6 21.8 8.3 15.8 9.9 11.6C11.4 7.7 16.9 8.7 17.7 13.1C18.5 17.1 16.7 21.8 15.8 25.8Z" fill="#FF8C00" />
+              <path d="M18.6 28.4C19.6 20.5 22.8 7.5 29.8 4.4C35.8 1.8 41.2 6.8 39.2 12.9C37.1 19.2 26.5 24.4 18.6 28.4Z" fill="#25D366" />
+              <text x="27" y="34" fill="#FFFFFF" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="18.5" font-weight="600" letter-spacing="-0.4">bakeli</text>
+            </svg>
+            <span class="brand-learning-tag">LEARNING</span>
+          </div>
+          <p class="footer-tagline">Apprenez aujourd'hui, construisez votre avenir numérique au Sénégal et en Afrique de l'Ouest.</p>
+          <p class="footer-address">Campus Dakar : Sacré-Cœur 3, VDN · contact@bakeli.learning</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Plateforme</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#catalogue">Nos modules</a></li>
+            <li><a href="#espace-membre">Espace apprenant</a></li>
+            <li><a href="#certificats">Vérifier un certificat</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Informations légales</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-legal="about">À propos de Bakeli</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="terms">Conditions d'utilisation</button></li>
+            <li><button type="button" class="footer-link-btn" data-legal="privacy">Politique de confidentialité</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Bakeli Learning. Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <!-- MODALE UNIVERSELLE -->
+    <div class="modal-backdrop" id="app-modal-backdrop" hidden>
+      <div class="modal-dialog" id="app-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Fermer la fenêtre">&times;</button>
+        </div>
+        <div class="modal-body" id="app-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>
